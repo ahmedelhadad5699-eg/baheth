@@ -173,7 +173,8 @@
     }
 
     if (data.answer && data.answer.text) {
-      wikiText.textContent = data.answer.text;
+      var wt = String(data.answer.text || "");
+      wikiText.textContent = wt.length > 420 ? wt.slice(0, 420).replace(/\s+\S*$/, "") + "…" : wt;
       wikiLink.href = data.answer.url;
       wikiLink.textContent = "اقرأ عن " + (data.answer.title || "الموضوع") + " في ويكيبيديا ←";
       wiki.hidden = false;
