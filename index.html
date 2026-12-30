@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>باحث — ابحث في الإنترنت</title>
+<meta name="description" content="باحث: اكتب سؤالك بالعربي، وخد نتائج من الإنترنت بروابطها وخلاصة سريعة من كلام المصادر.">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="./" aria-label="باحث">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <path d="M15.4 15.4 21 21"></path>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>باحث</strong>
+        <small>ابحث في الإنترنت بالعربي</small>
+      </span>
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <form id="search-form" class="search" role="search" autocomplete="off">
+    <div class="field">
+      <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.5"></circle>
+        <path d="M15.4 15.4 21 21"></path>
+      </svg>
+      <input id="q" name="q" type="search" inputmode="search" enterkeyhint="search"
+             placeholder="اكتب سؤالك… مثال: سعر الدولار اليوم" aria-label="اكتب سؤالك" autofocus>
+      <button type="button" id="clear" class="clear" aria-label="مسح" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+    <button type="submit" id="go" class="go">ابحث</button>
+  </form>
+
+  <div id="chips" class="chips" aria-label="اقتراحات"></div>
+
+  <section id="status" class="status" hidden></section>
+
+  <section id="summary" class="card summary" hidden>
+    <h2 class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 6h16M4 12h12M4 18h8"></path>
+      </svg>
+      خلاصة سريعة
+    </h2>
+    <p id="summary-text"></p>
+    <p class="fine">ملخص آلي من كلام المصادر — ارجع للروابط عشان تتأكد.</p>
+  </section>
+
+  <section id="wiki" class="card wiki" hidden>
+    <h2 class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 5.5h6a2.5 2.5 0 0 1 2 2.4V19a2 2 0 0 0-2-1.6H4zM20 5.5h-6a2.5 2.5 0 0 0-2 2.4V19a2 2 0 0 1 2-1.6h6z"></path>
+      </svg>
+      من ويكيبيديا
+    </h2>
+    <p id="wiki-text"></p>
+    <a id="wiki-link" class="fine" target="_blank" rel="noopener">اقرأ المقال كامل ←</a>
+  </section>
+
+  <section class="results-head" id="results-head" hidden>
+    <h2>النتائج <span id="count"></span></h2>
+    <span id="took" class="fine"></span>
+  </section>
+
+  <section id="results" class="results" aria-live="polite"></section>
+
+</main>
+
+<footer class="foot wrap">
+  <p>باحث بيجيب نتائج من محركات بحث عامة، والخلاصة بتتجمّع من كلام المصادر نفسها.</p>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
