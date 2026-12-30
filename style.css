@@ -339,6 +339,7 @@ a.fine { color: var(--accent); }
 }
 
 .result h3 {
+  unicode-bidi: plaintext;
   margin: 0 0 6px;
   font-size: 16.5px;
   line-height: 1.45;
@@ -347,6 +348,7 @@ a.fine { color: var(--accent); }
 }
 
 .result .snippet {
+  unicode-bidi: plaintext;
   margin: 0;
   font-size: 14.5px;
   line-height: 1.75;
